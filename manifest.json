@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "방해 요소 지우개",
+  "version": "1.0.1",
+  "description": "거슬리는 배너, 팝업, 추천 목록을 클릭해서 지우고 다음에 와도 계속 숨겨요.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "방해 요소 지우개",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start" }
+  ],
+  "commands": {
+    "start-picking": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "지울 것 고르기 시작"
+    }
+  }
+}

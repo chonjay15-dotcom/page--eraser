@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>방해 요소 지우개</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1 id="host">방해 요소 지우개</h1>
+    <label class="switch" id="enabledWrap" hidden>
+      <input type="checkbox" id="enabled"><span>숨기기</span>
+    </label>
+  </header>
+  <p id="blocked" hidden>이 페이지에서는 쓸 수 없어요. 일반 웹사이트에서 열어 주세요.</p>
+  <main id="main" hidden>
+    <button id="pick" class="primary">지울 것 고르기</button>
+    <p id="empty" class="muted">아직 지운 것이 없어요.</p>
+    <ul id="list"></ul>
+    <button id="reset" class="quiet" hidden>이 사이트에서 지운 것 모두 되돌리기</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
